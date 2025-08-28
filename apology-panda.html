@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Panda Bear Apology to Juju</title>
+  <meta name="viewport" content="width=650, initial-scale=1" />
+  <style>
+    body { background: #fff9f9; font-family: 'Comic Sans MS', cursive, sans-serif; text-align: center; margin: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 20px; box-shadow: 0 6px 30px #ccc; padding: 32px 20px; }
+    h1, h2 { color: #de3163; }
+    .slide-img { width: 250px; border-radius: 18px; margin: 20px 0; box-shadow: 0 2px 10px #eee; }
+    .slide-text { font-size: 1.2em; color: #444; margin: 18px 0; }
+    .btn, .open-btn { background: #ffc1e0; border: none; border-radius: 18px; color: #b22; font-size: 1.1em; padding: 12px 30px; cursor: pointer; margin: 5px; }
+    .btn:disabled { background: #f5d5e6; color: #aaa; }
+    #slide-indicator { color: #a98b6a; font-size: 1em; margin-top: 6px; }
+    #intro { margin-top: 40px; }
+    #apology-letter { display:none; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div id="intro">
+    <button class="open-btn" id="open-btn">Click to Open</button>
+    <div id="apology-letter">
+      <h1 style="margin-bottom:0.2em;">dear juju 🌻❤️</h1>
+      <div class="slide-text" style="font-size:1.15em;">
+        I want to offer you my sincere apologies. I know there have been times when I let you down, and I deeply regret the ways I may have hurt you. Please forgive me for my mistakes—for the things I did wrong and even for the things I failed to do.<br><br>
+        You mean more to me than words can capture, and I never want to take your love or presence for granted. I only wish to grow with you, to love you better, and to always stand by you the way you deserve.<br><br>
+        There is something down for you as well.<br><br>
+        Your sincerely,<br>
+        mummum ❤️
+      </div>
+    </div>
+  </div>
+  <div id="main-slides" style="display:none;">
+    <h1 id="slide-title"></h1>
+    <div id="slide-content"></div>
+    <div>
+      <button class="btn" id="prev-btn">Previous</button>
+      <button class="btn" id="next-btn">Next</button>
+    </div>
+    <div id="slide-indicator"></div>
+  </div>
+</div>
+<script>
+const slides = [
+  // 0. The original apology letter slide
+  {
+    title: "Dear JUJU 🌻❤️",
+    content: `
+      <div class="slide-text" style="font-size:1.15em;">
+        I want to offer you my sincere apologies. I know there have been times when I let you down, and I deeply regret the ways I may have hurt you. Please forgive me for my mistakes—for the things I did wrong and even for the things I failed to do.<br><br>
+        You mean more to me than words can capture, and I never want to take your love or presence for granted. I only wish to grow with you, to love you better, and to always stand by you the way you deserve.<br><br>
+        Your sincerely,<br>
+        mummum ❤️
+      </div>
+    `
+  },
+  // 1. Crying panda and regret
+  {
+    title: "",
+    content: `
+      <img class="slide-img" src="crying-panda.jpg" alt="Crying Panda">
+      <div class="slide-text">I regret my careless mistakes and the pain they caused.</div>
+      <div class="slide-text">I am truly sorry and promise to do better.</div>
+    `
+  },
+  // 2. My Apology Verse - your poem
+  {
+    title: "My Apology Verse",
+    content: `
+      <div class="slide-text" style="white-space:pre-line;">
+        I’m sorry for the moments I hurt you,<br>
+        For the words I should have never said,<br>
+        For the times I made you feel less loved,<br>
+        When all I wanted was to be your safe place instead.<br><br>
+        I know I’ve made mistakes,<br>
+        And I carry the weight of them every day.<br>
+        But my heart belongs only to you,<br>
+        And I’ll never stop choosing you in every way.<br><br>
+        Please forgive me, Juju.<br>
+        Let me heal what I have broken<br>
+        And show you with my love, not just words spoken.<br><br>
+        There is something down for you as well.<br><br>
+        Yours sincerely,<br>
+        MumMum 💌
+      </div>
+    `
+  },
+  // 3. Will you forgive me? Panda and bear dancing
+  {
+    title: "Will you forgive me?",
+    content: `
+      <img class="slide-img" src="dancing-panda.jpg" alt="Dancing Panda Bear">
+      <img class="slide-img" src="bear.jpg" alt="Dancing Bear">
+      <div class="slide-text">The panda and bear are dancing for your forgiveness. I hope you forgive me.</div>
+    `
+  },
+  // 4. Young couple
+  {
+    title: "",
+    content: `
+      <img class="slide-img" src="young-couple.jpg" alt="Young Couple">
+      <div class="slide-text">This is us now, my cutest shontu!</div>
+    `
+  },
+  // 5. Old couple
+  {
+    title: "",
+    content: `
+      <img class="slide-img" src="old-couple.jpg" alt="Old Couple">
+      <div class="slide-text">And this will be us soon. Don't be angry, shontu!</div>
+    `
+  },
+  // 6. I love you slide
+  {
+    title: "",
+    content: `
+      <h2 style="color:#e47a7a;font-size:2.2em;margin-bottom:0.5em;">I love you, my juju puju, shontu baby bear.</h2>
+    `
+  },
+  // 7. P.S. slide
+  {
+    title: "",
+    content: `
+      <div class="slide-text" style="font-size:1.07em; color:#a22;">
+        P.S. It took me my entire 2 days to make this site just for you.<br>
+        I did my own coding only for you bubu bear.<br>
+        This site is only for my most handsome cutuuu pretty sontu juju bear.<br>
+        Always your mummum 💖
+      </div>
+    `
+  },
+  // 8. The End / Heart
+  {
+    title: "",
+    content: `
+      <div class="slide-text" style="font-size:2em; color:#de3163;">
+        ❤️
+      </div>
+      <div class="slide-text">Thank you for listening to my apology, shontu!</div>
+    `
+  }
+];
+let slide = 0;
+function renderSlide() {
+  document.getElementById('slide-title').innerHTML = slides[slide].title;
+  document.getElementById('slide-content').innerHTML = slides[slide].content;
+  document.getElementById('prev-btn').disabled = (slide === 0);
+  document.getElementById('next-btn').disabled = (slide === slides.length - 1);
+  document.getElementById('slide-indicator').innerText = `Slide ${slide+1} of ${slides.length}`;
+}
+document.getElementById('open-btn').onclick = function() {
+  document.getElementById('apology-letter').style.display = 'block';
+  setTimeout(function() {
+    document.getElementById('intro').style.display = 'none';
+    document.getElementById('main-slides').style.display = '';
+    renderSlide();
+  }, 2200);
+};
+document.getElementById('prev-btn').onclick = function() { if (slide > 0) { slide--; renderSlide(); } };
+document.getElementById('next-btn').onclick = function() { if (slide < slides.length-1) { slide++; renderSlide(); } };
+</script>
+</body>
+</html>
